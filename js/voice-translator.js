@@ -55,7 +55,7 @@
         if (current !== generation) return;
         if (Number(data.responseStatus) !== 200 || !data.responseData?.translatedText) throw new Error('Translation unavailable');
         translated = String(data.responseData.translatedText);
-        output.textContent = translated;
+        output.value = translated;
         replay.disabled = !('speechSynthesis' in window);
         status.textContent = '✅ अनुवाद तैयार है।';
         speak();
@@ -78,8 +78,25 @@
         status.textContent = 'भाषा चुनी गई। Start Speaking दबाएँ।';
         translated = '';
         replay.disabled = true;
-        transcript.textContent = output.textContent = '—';
+        transcript.value = output.value = '';
       };
+    });
+    find('voiceTranslateText').onclick = () => {
+      const text = transcript.value.trim();
+      if (!text) { status.textContent = 'पहले बोलें या टेक्स्ट बॉक्स में लिखें।'; return; }
+      if (!consent.checked) { status.textContent = 'ऑनलाइन अनुवाद के लिए सहमति बॉक्स चुनें।'; return; }
+      stopAll();
+      translated = '';
+      replay.disabled = true;
+      output.value = '';
+      translate(text, source, generation);
+    };
+    transcript.addEventListener('input', () => {
+      if (recognition || controller) stopAll();
+      translated = '';
+      output.value = '';
+      replay.disabled = true;
+      status.textContent = 'टेक्स्ट बदला गया। अनुवाद करें दबाएँ।';
     });
     if (!SpeechRec || !window.isSecureContext) {
       start.disabled = true;
@@ -95,7 +112,7 @@
       const current = generation;
       translated = '';
       replay.disabled = true;
-      transcript.textContent = output.textContent = '—';
+      transcript.value = output.value = '';
       try {
         const rec = new SpeechRec();
         recognition = rec;
@@ -113,7 +130,7 @@
             if (result.isFinal) final += result[0].transcript;
             else partial += result[0].transcript;
           }
-          transcript.textContent = final || partial;
+          transcript.value = final || partial;
           if (final.trim() && !received) {
             received = true;
             try { rec.stop(); } catch {}
@@ -161,3 +178,4 @@
   }
   window.VSVoiceTranslator = { mount };
 })();
+

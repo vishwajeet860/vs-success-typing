@@ -73,8 +73,11 @@
           <button type="button" class="btn" id="voiceTranslateSpeak" disabled>🔊 फिर सुनें</button>
         </div>
         <p id="voiceTranslateStatus" role="status" aria-live="polite">भाषा चुनें और Start Speaking दबाएँ।</p>
-        <div class="feedback-box"><strong>आपने कहा</strong><p id="voiceTranscript">—</p>
-          <strong>अनुवाद</strong><p id="voiceTranslation">—</p></div>
+        <label for="voiceTranscript"><strong>🎙️ आपकी आवाज़ का टेक्स्ट / लिखें</strong></label>
+        <textarea id="voiceTranscript" rows="5" placeholder="Start Speaking दबाएँ और बोलें, या यहाँ खुद लिखें।" style="width:100%;margin:8px 0 12px;"></textarea>
+        <button type="button" class="btn btn-primary" id="voiceTranslateText">🌐 टेक्स्ट का अनुवाद करें</button>
+        <label for="voiceTranslation" style="display:block;margin-top:12px;"><strong>🌐 अनुवाद</strong></label>
+        <textarea id="voiceTranslation" rows="5" readonly placeholder="अनुवाद यहाँ दिखेगा।" style="width:100%;margin:8px 0;"></textarea>
         <details><summary>माइक नहीं चल रही?</summary>
           <p>Chrome या Edge में वेबसाइट खोलें। पता बार के पास Site settings में Microphone को Allow करें। ऊपर Mic Settings से माइक टेस्ट करें। अनुवाद के लिए इंटरनेट चाहिए।</p>
         </details>

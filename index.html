@@ -36,6 +36,7 @@
 
       <div class="header-controls">
         <button type="button" class="btn btn-sm" id="installAppBtn">📲 Install App</button>
+        <button type="button" class="btn btn-sm" id="micSettingsBtn">🎙️ Mic Settings</button>
         <div class="world-switcher" role="group" aria-label="Animated World Theme">
           <button type="button" class="world-btn" data-world-btn="space" aria-pressed="true">🌌 Space</button>
           <button type="button" class="world-btn" data-world-btn="jungle" aria-pressed="false">🌿 Jungle</button>
@@ -388,6 +389,25 @@
   </div>
 
   <!-- Toast Status Region -->
+  <dialog id="micSettingsDialog" aria-labelledby="micSettingsTitle" style="max-width:min(92vw,520px);width:100%;background:var(--surface-solid);color:var(--text-primary,#f1f5f9);border:1px solid var(--border-strong);border-radius:18px;padding:20px;">
+    <h2 id="micSettingsTitle">🎙️ Microphone Settings</h2>
+    <p>पहले अनुमति दें, फिर बोलकर आवाज़ जाँचें। डिफ़ॉल्ट माइक अपने आप चुनी जाएगी।</p>
+    <p id="micStatus" role="status" aria-live="polite">माइक अभी बंद है।</p>
+    <label for="micDevice">माइक डिवाइस</label>
+    <select id="micDevice" style="width:100%;margin:8px 0;"><option value="">System default</option></select>
+    <div style="height:12px;background:#24344b;border-radius:8px;overflow:hidden;" aria-hidden="true"><div id="micLevel" style="height:100%;width:0%;background:#34d399;"></div></div>
+    <p class="small">आवाज़ बोलने पर पट्टी हिलेगी। यह टेस्ट ऑडियो सेव या भेजता नहीं है।</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="btn btn-primary" id="micTestStart">Allow &amp; Test Mic</button>
+      <button type="button" class="btn" id="micTestStop" disabled>Stop Test</button>
+      <button type="button" class="btn" id="micSettingsClose">Close</button>
+    </div>
+    <details style="margin-top:14px;"><summary>माइक नहीं चल रही? मदद</summary>
+      <p>Chrome/Edge में पता बार के पास साइट सेटिंग खोलें और Microphone को Allow करें। Windows Settings → Privacy &amp; security → Microphone में access चालू रखें।</p>
+      <p>Android में Chrome → Site settings → Microphone और फोन Settings → Apps → Chrome → Permissions जाँचें। iPhone में Safari की वेबसाइट सेटिंग और Settings → Safari → Microphone जाँचें।</p>
+      <p>माइक किसी दूसरे ऐप में चल रही हो तो उसे बंद करके दोबारा टेस्ट करें। Speech recognition की उपलब्धता ब्राउज़र पर निर्भर है और ऑनलाइन सेवा इस्तेमाल हो सकती है।</p>
+    </details>
+  </dialog>
   <div class="toast-container" id="toastBox" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Modular JavaScript Files (Relative Paths for GitHub Pages) -->
@@ -410,5 +430,6 @@
   <script src="js/dictionary.js"></script>
   <script src="js/app.js"></script>
   <script src="js/install-app.js"></script>
+  <script src="js/mic-settings.js"></script>
 </body>
 </html>

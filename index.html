@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VS SUCCESS — VISHWAJEET MAHESHWARI | Typing Trainer</title>
+  <meta name="description" content="VS SUCCESS — VISHWAJEET MAHESHWARI: Responsive bilingual Hindi/English typing-learning website with Typing Mission, Learning Class, Practice Hub, Language Quest, Dictionary, Voice Labels, and local Mobile/Email Login & Sign Up.">
+  <link rel="icon" href="game-icon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-world="space">
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+
+  <!-- Animated World Background -->
+  <div class="world-bg" aria-hidden="true">
+    <div class="world-orbs" id="worldParticles"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="site-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">VS</div>
+        <div class="brand-text">
+          <h1>VS SUCCESS</h1>
+          <p class="brand-sub">VISHWAJEET MAHESHWARI</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="world-switcher" role="group" aria-label="Animated World Theme">
+          <button type="button" class="world-btn" data-world-btn="space" aria-pressed="true">🌌 Space</button>
+          <button type="button" class="world-btn" data-world-btn="jungle" aria-pressed="false">🌿 Jungle</button>
+          <button type="button" class="world-btn" data-world-btn="neon-city" aria-pressed="false">🌃 Neon City</button>
+          <button type="button" class="world-btn" data-world-btn="ocean" aria-pressed="false">🌊 Ocean</button>
+        </div>
+        <button type="button" class="btn btn-sm btn-toggle" id="soundToggleBtn" aria-pressed="true" title="Toggle short sound effects">🔊 Sound On</button>
+        <button type="button" class="btn btn-sm btn-toggle" id="voiceLabelsBtn" aria-pressed="false" title="Speak names of selected tabs and features">🗣️ Voice Labels Off</button>
+      </div>
+    </header>
+
+    <!-- Player Dashboard -->
+    <section class="dashboard-strip" aria-label="Player Dashboard">
+      <div class="player-summary">
+        <div class="avatar-chip" id="dashAvatar" aria-hidden="true">🚀</div>
+        <div class="player-meta">
+          <div class="player-greeting" id="dashGreeting">Good Morning / सुप्रभात</div>
+          <div class="player-name-row">
+            <span class="player-name" id="dashName">Bisu</span>
+            <span class="player-title-badge" id="dashTitle">BTech CSE Student</span>
+          </div>
+          <div class="xp-bar-wrap">
+            <span id="dashLevelText">Lv 1</span>
+            <div class="xp-track"><div class="xp-fill" id="dashXpFill" style="width:0%"></div></div>
+            <span id="dashXpText">0/100 XP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-pill coins">
+        <span class="stat-pill-label">Coins</span>
+        <span class="stat-pill-val" id="dashCoins">50</span>
+      </div>
+      <div class="stat-pill diamonds">
+        <span class="stat-pill-label">Diamonds</span>
+        <span class="stat-pill-val" id="dashDiamonds">5</span>
+      </div>
+      <div class="stat-pill streak">
+        <span class="stat-pill-label">Streak</span>
+        <span class="stat-pill-val" id="dashStreak">1d</span>
+      </div>
+      <div class="stat-pill lives">
+        <span class="stat-pill-label">Lives</span>
+        <span class="stat-pill-val" id="dashLives">5/5</span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+        <button type="button" class="btn btn-sm btn-cyan" id="openAuthBtn">Login / Sign Up</button>
+        <button type="button" class="btn btn-sm btn-primary" id="manageProfileBtn">Manage Profile</button>
+      </div>
+    </section>
+
+    <!-- Exited Profile Banner (shown only when user clicks Exit Profile) -->
+    <div class="auth-banner" id="exitedBanner" style="display:none;" role="status">
+      <span>⚠️ No active profile selected. Select/Create a profile or Login/Sign Up to save progress separately.</span>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="btn btn-sm btn-cyan" id="bannerAuthBtn">Login / Sign Up</button>
+        <button type="button" class="btn btn-sm btn-primary" id="bannerProfileBtn">Select / Create Profile</button>
+      </div>
+    </div>
+
+    <!-- Compact Main Navigation -->
+    <nav class="main-nav" aria-label="Main Sections" role="tablist">
+      <button type="button" class="nav-tab is-active" role="tab" data-nav="mission" aria-selected="true">⌨️ Typing Mission</button>
+      <button type="button" class="nav-tab" role="tab" data-nav="learning" aria-selected="false">📚 Learning Class</button>
+      <button type="button" class="nav-tab" role="tab" data-nav="hub" aria-selected="false">🎮 Practice Hub</button>
+      <button type="button" class="nav-tab" role="tab" data-nav="quest" aria-selected="false">🌍 Language Quest</button>
+      <button type="button" class="nav-tab" role="tab" data-nav="studio" aria-selected="false">🛠️ Learning Studio</button>
+      <button type="button" class="nav-tab" role="tab" data-nav="dictionary" aria-selected="false">📖 Dictionary</button>
+      <button type="button" class="nav-tab" role="tab" data-nav="shop" aria-selected="false">💎 Shop &amp; Plans</button>
+      <button type="button" class="nav-tab" role="tab" data-nav="history-jump" aria-selected="false">📈 Daily History</button>
+    </nav>
+
+    <main id="mainContent">
+      <!-- PANEL 1: MAIN TYPING MISSION & GAME MODES -->
+      <section class="panel is-active" id="panel-mission" aria-label="Main Typing Mission">
+        <div class="mission-layout">
+          <div>
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">⌨️ Typing Mission &amp; Modes</h2>
+                  <p class="card-subtitle">सरल निर्देश: समय, भाषा और कठिनाई चुनें और Start दबाएँ · Easy, Normal, Hard</p>
+                </div>
+                <span class="pill-tag cyan" id="bossStatusTag">Boss unlocks at Lv 2</span>
+              </div>
+
+              <!-- Game Mode Switcher -->
+              <div class="mode-pills" role="group" aria-label="Game Modes">
+                <button type="button" class="mode-card-btn" data-game-mode="typing" aria-pressed="true">⌨️ Typing</button>
+                <button type="button" class="mode-card-btn" data-game-mode="paheli" aria-pressed="false">🧩 Paheli Riddles</button>
+                <button type="button" class="mode-card-btn" data-game-mode="story" aria-pressed="false">🗺️ Adventure Story</button>
+                <button type="button" class="mode-card-btn" data-game-mode="brain" aria-pressed="false">🧠 Brain Quiz</button>
+                <button type="button" class="mode-card-btn" data-game-mode="boss" aria-pressed="false">👑 Boss Battle</button>
+              </div>
+
+              <!-- Typing Mode Body -->
+              <div id="typingModeArea">
+                <div class="mission-controls-grid">
+                  <div class="field">
+                    <label for="durationSelect">Duration (Minutes)</label>
+                    <select id="durationSelect">
+                      <option value="1" selected>1 Minute</option>
+                      <option value="3">3 Minutes</option>
+                      <option value="5">5 Minutes</option>
+                      <option value="10">10 Minutes</option>
+                      <option value="15">15 Minutes</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="difficultySelect">Difficulty</label>
+                    <select id="difficultySelect">
+                      <option value="easy" selected>Easy (Win: 12 WPM / 65%)</option>
+                      <option value="normal">Normal (Win: 22 WPM / 75%)</option>
+                      <option value="hard">Hard (Win: 32 WPM / 85%)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="languageSelect">Language</label>
+                    <select id="languageSelect"></select>
+                  </div>
+                </div>
+
+                <div class="ime-notice" id="langHintBox">Default language. Keep fingers resting on A S D F and J K L ;.</div>
+
+                <div class="live-metrics">
+                  <div class="metric-box accent">
+                    <div class="metric-label">Time Left</div>
+                    <div class="metric-value" id="tmTimeLeft">01:00</div>
+                  </div>
+                  <div class="metric-box cyan">
+                    <div class="metric-label">WPM</div>
+                    <div class="metric-value" id="tmWpm">0</div>
+                  </div>
+                  <div class="metric-box gold">
+                    <div class="metric-label">Accuracy</div>
+                    <div class="metric-value" id="tmAcc">100%</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-label">Progress</div>
+                    <div class="metric-value" id="tmProgress">0%</div>
+                  </div>
+                </div>
+
+                <div class="progress-track" aria-label="Time remaining progress bar">
+                  <div class="progress-fill" id="tmTimeBar" style="width:100%"></div>
+                </div>
+
+                <div class="typing-stage" id="tmStage" dir="ltr" aria-live="polite">
+                  Click <strong>Start Mission</strong> to generate your passage and start the countdown!
+                </div>
+
+                <textarea id="tmInput" class="typing-input-box" rows="3" placeholder="Click Start Mission first, then type here..." disabled autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;">
+                  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <button type="button" class="btn btn-primary" id="tmStartBtn">▶ Start Mission</button>
+                    <button type="button" class="btn" id="tmResetBtn">↺ Reset</button>
+                    <button type="button" class="btn btn-gold btn-sm" id="tmHintBtn" title="Spend 10 coins for a typing tip">💡 Hint (10🪙)</button>
+                    <button type="button" class="btn btn-danger btn-sm" id="tmExtraLifeBtn" title="Spend 15 coins to restore +1 life">❤️ +1 Life (15🪙)</button>
+                  </div>
+                  <span class="small muted" id="tmStatusText">Ready</span>
+                </div>
+              </div>
+
+              <!-- MCQ / Story / Paheli / Boss Area -->
+              <div id="quizModeArea" style="display:none;"></div>
+            </div>
+
+            <!-- Daily Typing History at the bottom of the main page -->
+            <div class="card" id="dailyHistorySection" style="margin-top:14px;"></div>
+          </div>
+
+          <!-- Right Sidebar: Daily Missions & Badges -->
+          <aside style="display:flex;flex-direction:column;gap:14px;">
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:8px;">🎯 Daily Missions</h3>
+              <div class="mission-list" id="dailyMissionsBox"></div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:8px;">🏅 Badges Collection</h3>
+              <div class="badge-grid" id="badgesBox"></div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:6px;">🌐 Publish &amp; Share</h3>
+              <p class="small muted" style="margin:0 0 8px;">Want to host this site online for free on GitHub Pages?</p>
+              <button type="button" class="btn btn-sm btn-cyan" id="openDeployGuideBtn">GitHub Pages Steps (हिंदी/EN)</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- PANEL 2: LEARNING CLASS -->
+      <section class="panel" id="panel-learning" aria-label="Learning Class"></section>
+
+      <!-- PANEL 3: PRACTICE HUB -->
+      <section class="panel" id="panel-hub" aria-label="Practice Hub"></section>
+
+      <!-- PANEL 4: LANGUAGE QUEST -->
+      <section class="panel" id="panel-quest" aria-label="Language Quest"></section>
+
+      <!-- PANEL 5: LEARNING STUDIO -->
+      <section class="panel" id="panel-studio" aria-label="Learning Studio"></section>
+
+      <!-- PANEL 6: DICTIONARY -->
+      <section class="panel" id="panel-dictionary" aria-label="Translator and Dictionary"></section>
+
+      <!-- PANEL 7: DIAMOND SHOP & PLANS -->
+      <section class="panel" id="panel-shop" aria-label="Diamond Shop and Plans">
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:10px;">💎 Diamond Shop &amp; Avatars</h2>
+          <div id="shopMount"></div>
+        </div>
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:10px;">📋 Free vs Proposed Premium Plan</h2>
+          <div id="plansMount"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div><strong>VS SUCCESS — VISHWAJEET MAHESHWARI</strong> · Local static web app built for Bisu (BTech CSE)</div>
+      <div>Local browser storage (<code>localStorage</code>) · No payment, live server or cloud sync active yet</div>
+    </footer>
+  </div>
+
+  <!-- MODAL: Mission Result Dialog -->
+  <div class="modal-backdrop" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 class="modal-title" id="resModalTitle">Mission Complete!</h2>
+        <button type="button" class="btn btn-sm" data-close-modal="resultModal" aria-label="Close result dialog">✕</button>
+      </div>
+      <div id="resGiftArea" class="gift-stage" style="display:none;">
+        <div class="gift-box" aria-hidden="true">🎁</div>
+        <div class="gift-coins-row" aria-hidden="true">
+          <span class="gift-coin">🪙</span>
+          <span class="gift-coin">💎</span>
+          <span class="gift-coin">🪙</span>
+        </div>
+      </div>
+      <div id="resBody"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:14px;">
+        <button type="button" class="btn btn-sm" id="resKeyPracticeBtn">Practice Weak Keys (60s)</button>
+        <button type="button" class="btn btn-sm" id="resHistoryBtn">Open Daily History</button>
+        <button type="button" class="btn btn-primary btn-sm" id="resReplayBtn">Play Again</button>
+        <button type="button" class="btn btn-sm" data-close-modal="resultModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Manage Profile -->
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 class="modal-title" id="profModalTitle">👤 Manage Profile (Local)</h2>
+        <button type="button" class="btn btn-sm" data-close-modal="profileModal" aria-label="Close profile dialog">✕</button>
+      </div>
+      <div class="notice-bar info" style="margin-bottom:12px;">
+        Local profiles keep progress, coins, diamonds, history &amp; missed keys completely separate on this browser.
+        They are <strong>not online cloud accounts</strong>.
+      </div>
+      <div id="profileListArea" style="margin-bottom:14px;"></div>
+
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div class="field">
+          <label for="newProfName">New Profile Name</label>
+          <input type="text" id="newProfName" placeholder="e.g. Bisu, Friend...">
+        </div>
+        <div class="field">
+          <label for="newProfTitle">Optional Title</label>
+          <input type="text" id="newProfTitle" placeholder="e.g. BTech CSE Learner">
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+        <button type="button" class="btn btn-primary btn-sm" id="createProfBtn">Create Profile</button>
+        <button type="button" class="btn btn-sm" id="editProfBtn">Update Active Name/Title</button>
+        <button type="button" class="btn btn-danger btn-sm" id="exitProfBtn">Exit Profile (Logout)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Login & Sign Up (Mobile Number & Email ID) -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 class="modal-title" id="authModalTitle">🔐 Login &amp; Sign Up (Mobile / Email)</h2>
+        <button type="button" class="btn btn-sm" data-close-modal="authModal" aria-label="Close login modal">✕</button>
+      </div>
+      <div class="notice-bar warn" style="margin-bottom:12px;">
+        <strong>Honest Storage Note:</strong> Because this is a static website for GitHub Pages (no backend server connected yet),
+        accounts are saved <strong>locally in this browser</strong> using salted SHA-256 password hashing. No real SMS/Email OTP is sent.
+        For multi-device login later, connect Firebase Auth or Supabase (see README).
+      </div>
+
+      <div class="chip-row" style="margin-bottom:10px;">
+        <button type="button" class="chip-btn" id="authTabLogin" aria-pressed="true">Login</button>
+        <button type="button" class="chip-btn" id="authTabSignup" aria-pressed="false">Sign Up</button>
+        <span style="width:8px;"></span>
+        <button type="button" class="chip-btn" id="authMethodMobile" aria-pressed="true">📱 Mobile Number</button>
+        <button type="button" class="chip-btn" id="authMethodEmail" aria-pressed="false">📧 Email ID</button>
+      </div>
+
+      <form id="authForm" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="field" id="authNameWrap" style="display:none;">
+          <label for="authName">Full Name / पूरा नाम</label>
+          <input type="text" id="authName" placeholder="e.g. Vishwajeet Maheshwari (Bisu)">
+        </div>
+        <div class="field">
+          <label for="authContact" id="authContactLabel">Mobile Number / मोबाइल नंबर</label>
+          <input type="tel" id="authContact" placeholder="e.g. 9876543210" autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="authPassword">Password / पासवर्ड (min 4 chars)</label>
+          <input type="password" id="authPassword" placeholder="Enter password" autocomplete="current-password">
+        </div>
+        <div class="field" id="authTitleWrap" style="display:none;">
+          <label for="authTitle">Optional Title (e.g. BTech CSE Student)</label>
+          <input type="text" id="authTitle" placeholder="BTech CSE Student">
+        </div>
+        <div id="authMsg" class="small"></div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+          <button type="button" class="btn btn-sm" data-close-modal="authModal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="authSubmitBtn">Login Locally</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: GitHub Pages Publishing Steps -->
+  <div class="modal-backdrop" id="deployModal" role="dialog" aria-modal="true" aria-labelledby="deployTitle">
+    <div class="modal-dialog wide">
+      <div class="modal-head">
+        <h2 class="modal-title" id="deployTitle">🌐 GitHub Pages पर Publish करने के चरण</h2>
+        <button type="button" class="btn btn-sm" data-close-modal="deployModal" aria-label="Close guide">✕</button>
+      </div>
+      <ol class="small" style="line-height:1.8;color:var(--text-secondary);padding-left:20px;">
+        <li>GitHub.com पर नया <strong>public repository</strong> बनाएँ (उदाहरण: <code>vs-success</code>)।</li>
+        <li>इस फ़ोल्डर की <strong>सभी फ़ाइलें</strong> (<code>index.html</code>, <code>styles.css</code>, <code>game-icon.ico</code>, <code>README.md</code> और पूरा <code>js/</code> फ़ोल्डर) repository के <strong>root</strong> में upload करें। <em>(ZIP को अकेले upload करने से site नहीं चलेगी!)</em></li>
+        <li>Repository में जाएँ: <strong>Settings → Pages</strong>।</li>
+        <li><strong>Build and deployment → Source:</strong> <code>Deploy from a branch</code> चुनें।</li>
+        <li>Branch में <strong><code>main</code></strong> और folder में <strong><code>/ (root)</code></strong> चुनकर <strong>Save</strong> दबाएँ।</li>
+        <li>1–2 मिनट बाद उसी पेज पर आपका public link तैयार मिलेगा (जैसे <code>https://username.github.io/vs-success/</code>)।</li>
+      </ol>
+      <div class="notice-bar info" style="margin-top:8px;">
+        All asset paths in this project are relative (<code>styles.css</code>, <code>js/...</code>, <code>game-icon.ico</code>), so it works smoothly under GitHub Pages repository subpaths too!
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Status Region -->
+  <div class="toast-container" id="toastBox" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Modular JavaScript Files (Relative Paths for GitHub Pages) -->
+  <script src="js/languages.js"></script>
+  <script src="js/motivation-languages.js"></script>
+  <script src="js/story-paths.js"></script>
+  <script src="js/profiles.js"></script>
+  <script src="js/rewards.js"></script>
+  <script src="js/diamonds.js"></script>
+  <script src="js/plans.js"></script>
+  <script src="js/voice-labels.js"></script>
+  <script src="js/daily-history.js"></script>
+  <script src="js/typing-insights.js"></script>
+  <script src="js/learning.js"></script>
+  <script src="js/speed-trainer.js"></script>
+  <script src="js/typing-arcade.js"></script>
+  <script src="js/language-quest.js"></script>
+  <script src="js/practice-hub.js"></script>
+  <script src="js/learning-studio.js"></script>
+  <script src="js/dictionary.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

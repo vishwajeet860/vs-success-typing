@@ -56,6 +56,29 @@
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 
     container.innerHTML = `
+      <section class="card" id="voiceTranslator" style="margin-bottom:14px;">
+        <h2 class="card-title">🎙️ Voice Translator</h2>
+        <p class="small muted">हिंदी बोलें और English सुनें, या English बोलें और हिंदी सुनें। बोलने की भाषा चुनें।</p>
+        <div class="chip-row" style="margin:10px 0;">
+          <button type="button" class="chip-btn" data-voice-lang="hi" aria-pressed="true">हिंदी → English</button>
+          <button type="button" class="chip-btn" data-voice-lang="en" aria-pressed="false">English → हिंदी</button>
+        </div>
+        <label class="small" style="display:flex;gap:8px;align-items:flex-start;">
+          <input id="voiceTranslateConsent" type="checkbox" style="width:auto;">
+          <span>मैं सहमत हूँ कि ब्राउज़र की speech service आवाज़ और MyMemory अनुवाद के लिए लिखा हुआ टेक्स्ट ऑनलाइन भेज सकती है।</span>
+        </label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;">
+          <button type="button" class="btn btn-primary" id="voiceTranslateStart">🎙️ Start Speaking</button>
+          <button type="button" class="btn" id="voiceTranslateStop" disabled>Stop</button>
+          <button type="button" class="btn" id="voiceTranslateSpeak" disabled>🔊 फिर सुनें</button>
+        </div>
+        <p id="voiceTranslateStatus" role="status" aria-live="polite">भाषा चुनें और Start Speaking दबाएँ।</p>
+        <div class="feedback-box"><strong>आपने कहा</strong><p id="voiceTranscript">—</p>
+          <strong>अनुवाद</strong><p id="voiceTranslation">—</p></div>
+        <details><summary>माइक नहीं चल रही?</summary>
+          <p>Chrome या Edge में वेबसाइट खोलें। पता बार के पास Site settings में Microphone को Allow करें। ऊपर Mic Settings से माइक टेस्ट करें। अनुवाद के लिए इंटरनेट चाहिए।</p>
+        </details>
+      </section>
       <div class="card">
         <div class="card-head">
           <div>
@@ -96,6 +119,7 @@
 
     const input = container.querySelector('#dictInput');
     const out = container.querySelector('#dictResult');
+    global.VSVoiceTranslator?.mount(container.querySelector('#voiceTranslator'));
 
     container.querySelector('#dictDirEnHi').onclick = () => { direction = 'en|hi'; render(container); };
     container.querySelector('#dictDirHiEn').onclick = () => { direction = 'hi|en'; render(container); };

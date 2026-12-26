@@ -103,13 +103,37 @@
       status.textContent = 'इस ब्राउज़र में speech recognition उपलब्ध नहीं है। HTTPS पर Chrome/Edge आज़माएँ।';
       return;
     }
-    start.onclick = () => {
+    start.onclick = async () => {
       if (!consent.checked) {
-        status.textContent = 'ऑनलाइन speech और translation की सूचना पढ़कर सहमति बॉक्स चुनें।';
+        status.textContent = 'पहले ऊपर ऑनलाइन सेवा की सहमति वाला बॉक्स टिक करें, फिर Start Speaking दबाएँ।';
+        consent.focus();
         return;
       }
       stopAll();
       const current = generation;
+      if (!navigator.mediaDevices?.getUserMedia) {
+        status.textContent = 'इस ब्राउज़र में माइक उपलब्ध नहीं है। वेबसाइट सीधे Chrome या Edge में खोलें।';
+        return;
+      }
+      start.disabled = true;
+      stop.disabled = false;
+      status.textContent = '🎙️ ब्राउज़र में Microphone के लिए Allow चुनें…';
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+        stream.getTracks().forEach(track => track.stop());
+        if (current !== generation || !root.isConnected) return;
+      } catch (error) {
+        if (current !== generation) return;
+        start.disabled = false;
+        stop.disabled = true;
+        const messages = {
+          NotAllowedError: 'माइक की अनुमति नहीं मिली। Chrome में पता बार के पास Site settings → Microphone → Allow करें।',
+          NotFoundError: 'माइक नहीं मिली। लैपटॉप की Sound settings में माइक जाँचें।',
+          NotReadableError: 'माइक उपलब्ध नहीं है। दूसरे ऐप में माइक बंद करके दोबारा कोशिश करें।'
+        };
+        status.textContent = messages[error.name] || 'माइक नहीं खुली। वेबसाइट सीधे Chrome में खोलकर फिर कोशिश करें।';
+        return;
+      }
       translated = '';
       replay.disabled = true;
       transcript.value = output.value = '';

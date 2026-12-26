@@ -213,6 +213,7 @@
           <button type="button" class="btn btn-sm" id="vcNext">Next Phrase</button>
           <button type="button" class="btn btn-primary btn-sm" id="vcStart" ${supported ? '' : 'disabled'}>🎙️ Start Mic</button>
           <button type="button" class="btn btn-danger btn-sm" id="vcStop">Stop Mic</button>
+          <button type="button" class="btn btn-sm" id="vcSettings">Mic Settings</button>
         </div>
         <div class="feedback-box" id="vcOut" style="margin-top:10px;">
           ${supported ? 'Click Play to listen, or opt in and Start Mic to speak.' : 'Speech recognition is unavailable in this browser (try Chrome/Edge on localhost or HTTPS).'}
@@ -226,6 +227,7 @@
     };
     body.querySelector('#vcNext').onclick = () => { stopMic(); voiceIdx++; renderVoice(body); };
     body.querySelector('#vcStop').onclick = () => { stopMic(); body.querySelector('#vcOut').textContent = 'Microphone stopped.'; };
+    body.querySelector('#vcSettings').onclick = () => { stopMic(); global.VSMicSettings?.open(); };
     body.querySelector('#vcStart').onclick = () => {
       if (!supported) return;
       if (!body.querySelector('#vcOptIn').checked) {

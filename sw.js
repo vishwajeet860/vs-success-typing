@@ -1,4 +1,4 @@
-const CACHE = 'vs-success-app-v5';
+const CACHE = 'vs-success-app-v6';
 const FILES = [
   './', './index.html', './styles.css', './game-icon.ico', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './maskable-512.png',
@@ -7,7 +7,8 @@ const FILES = [
   './js/voice-labels.js', './js/daily-history.js', './js/typing-insights.js',
   './js/learning.js', './js/speed-trainer.js', './js/typing-arcade.js',
   './js/language-quest.js', './js/practice-hub.js', './js/learning-studio.js',
-  './js/dictionary.js', './js/app.js', './js/install-app.js', './js/mic-settings.js', './js/voice-translator.js'
+  './js/dictionary.js?v=6', './js/offline-pairs.js?v=1', './DICTIONARY-LICENSE.md',
+  './js/app.js', './js/install-app.js', './js/mic-settings.js', './js/voice-translator.js?v=5'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));

@@ -1,0 +1,166 @@
+/* Offline English/Hindi Dictionary + Optional Online MyMemory Translator + Mic Dictation */
+(function (global) {
+  'use strict';
+
+  const OFFLINE_DICT = {
+    'success': 'सफलता — achievement of an aim or goal',
+    'practice': 'अभ्यास — repeated exercise to improve skill',
+    'typing': 'टाइपिंग — writing text using a keyboard',
+    'accuracy': 'शुद्धता / सटीकता — correctness without errors',
+    'speed': 'गति — rate of moving or typing (WPM)',
+    'keyboard': 'कीबोर्ड / कुंजीपटल — keys used for input',
+    'student': 'विद्यार्थी — a person who studies',
+    'computer': 'कंप्यूटर / संगणक — electronic machine for data',
+    'code': 'कोड — instructions written for software',
+    'algorithm': 'एल्गोरिथ्म — step-by-step problem-solving procedure',
+    'memory': 'स्मृति / मेमोरी — storage or recall',
+    'focus': 'ध्यान / एकाग्रता — clear concentrated attention',
+    'patience': 'धैर्य — calm steady persistence',
+    'hello': 'नमस्ते — polite greeting',
+    'water': 'पानी / जल — drinking water',
+    'station': 'स्टेशन — railway or bus stop',
+    'price': 'कीमत / मूल्य — cost of an item',
+    'help': 'मदद / सहायता — assistance',
+    'book': 'किताब / पुस्तक — written pages for reading',
+    'time': 'समय — clock duration',
+    'morning': 'सुबह / प्रातः — early part of the day',
+    'friend': 'मित्र / दोस्त — companion',
+    'error': 'त्रुटि / गलती — mistake or bug',
+    'debug': 'डीबग — find and fix errors in code',
+    'network': 'नेटवर्क — connected computers/devices',
+    'सफलता': 'Success — achieving your target',
+    'अभ्यास': 'Practice — daily repeated effort',
+    'शुद्धता': 'Accuracy — typing with few mistakes',
+    'गति': 'Speed — pace of work or typing',
+    'नमस्ते': 'Hello — respectful greeting',
+    'पानी': 'Water',
+    'धन्यवाद': 'Thank you',
+    'मदद': 'Help / Assistance',
+    'स्टेशन': 'Station',
+    'कीमत': 'Price / Cost'
+  };
+
+  let direction = 'en|hi';
+
+  function lookupOffline(word) {
+    const clean = (word || '').trim().toLowerCase();
+    if (!clean) return null;
+    if (OFFLINE_DICT[clean]) return OFFLINE_DICT[clean];
+    // Partial prefix match
+    const matchKey = Object.keys(OFFLINE_DICT).find(k => k.toLowerCase().includes(clean));
+    return matchKey ? `${matchKey}: ${OFFLINE_DICT[matchKey]}` : null;
+  }
+
+  function render(container) {
+    if (!container) return;
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    container.innerHTML = `
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">📖 Translator &amp; Dictionary</h2>
+            <p class="card-subtitle">Instant offline English/Hindi lookup + optional online MyMemory translation</p>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="chip-btn" id="dictDirEnHi" aria-pressed="${direction === 'en|hi'}">English → Hindi</button>
+            <button type="button" class="chip-btn" id="dictDirHiEn" aria-pressed="${direction === 'hi|en'}">Hindi → English</button>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <input type="text" id="dictInput" placeholder="Enter a word or sentence (e.g. success, accuracy, सफलता)..." style="flex:1;min-width:220px;">
+          <button type="button" class="btn btn-primary btn-sm" id="dictOfflineBtn">Offline Lookup</button>
+          <button type="button" class="btn btn-cyan btn-sm" id="dictOnlineBtn">Translate Online (MyMemory)</button>
+          <button type="button" class="btn btn-sm" id="dictMicBtn" ${SpeechRec ? '' : 'disabled'}>🎙️ Dictate</button>
+          <button type="button" class="btn btn-sm" id="dictClearBtn">Clear</button>
+        </div>
+
+        <div class="notice-bar warn" style="margin-bottom:10px;">
+          <strong>Privacy Notice:</strong> Offline lookup stays 100% in your browser with no internet.
+          Clicking <strong>Translate Online</strong> sends your entered text to the external <code>MyMemory</code> translation service (subject to rate limits &amp; max 500 chars).
+        </div>
+
+        <div class="feedback-box" id="dictResult">Type a word above or select text on the page and click Offline Lookup.</div>
+
+        <div style="margin-top:12px;">
+          <div class="small muted" style="margin-bottom:6px;">Quick Offline Words:</div>
+          <div class="chip-row">
+            ${['success', 'accuracy', 'practice', 'algorithm', 'debug', 'सफलता', 'अभ्यास', 'नमस्ते'].map(w =>
+              `<button type="button" class="chip-btn" data-quick-word="${w}">${w}</button>`
+            ).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+
+    const input = container.querySelector('#dictInput');
+    const out = container.querySelector('#dictResult');
+
+    container.querySelector('#dictDirEnHi').onclick = () => { direction = 'en|hi'; render(container); };
+    container.querySelector('#dictDirHiEn').onclick = () => { direction = 'hi|en'; render(container); };
+    container.querySelector('#dictClearBtn').onclick = () => { input.value = ''; out.className = 'feedback-box'; out.textContent = 'Cleared.'; };
+
+    container.querySelectorAll('[data-quick-word]').forEach(b => b.onclick = () => {
+      input.value = b.getAttribute('data-quick-word');
+      container.querySelector('#dictOfflineBtn').click();
+    });
+
+    container.querySelector('#dictOfflineBtn').onclick = () => {
+      const text = input.value.trim() || (window.getSelection ? window.getSelection().toString().trim() : '');
+      if (!text) { out.className = 'feedback-box err'; out.textContent = 'Please type or select a word first.'; return; }
+      input.value = text;
+      const res = lookupOffline(text);
+      if (res) {
+        out.className = 'feedback-box ok';
+        out.innerHTML = `<strong>Offline Dictionary:</strong> ${res}`;
+      } else {
+        out.className = 'feedback-box';
+        out.textContent = `"${text}" is not in the compact offline word list. You can try Translate Online (MyMemory) if connected to the internet.`;
+      }
+    };
+
+    container.querySelector('#dictOnlineBtn').onclick = async () => {
+      const text = input.value.trim();
+      if (!text) { out.className = 'feedback-box err'; out.textContent = 'Enter text to translate.'; return; }
+      if (text.length > 500) { out.className = 'feedback-box err'; out.textContent = 'Input exceeds 500 characters. Please shorten your text for MyMemory.'; return; }
+      out.className = 'feedback-box';
+      out.textContent = 'Sending to MyMemory translation API...';
+      try {
+        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(direction)}`;
+        const resp = await fetch(url);
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        const translated = data && data.responseData && data.responseData.translatedText;
+        if (!translated) throw new Error('Empty translation response');
+        out.className = 'feedback-box ok';
+        out.innerHTML = `<strong>Online Translation (MyMemory):</strong> ${translated}`;
+      } catch (err) {
+        out.className = 'feedback-box err';
+        out.textContent = `Online translation failed or rate-limited (${err.message}). Offline dictionary remains available.`;
+      }
+    };
+
+    container.querySelector('#dictMicBtn').onclick = () => {
+      if (!SpeechRec) return;
+      try {
+        const rec = new SpeechRec();
+        rec.lang = direction.startsWith('hi') ? 'hi-IN' : 'en-US';
+        global.VSVoiceLabels.setMicActive(true);
+        out.textContent = '🎙️ Listening for dictation...';
+        rec.onresult = e => {
+          input.value = e.results[0][0].transcript;
+          out.textContent = 'Dictated! Click Offline Lookup or Translate Online.';
+        };
+        rec.onerror = () => { out.textContent = 'Mic error or permission denied.'; global.VSVoiceLabels.setMicActive(false); };
+        rec.onend = () => global.VSVoiceLabels.setMicActive(false);
+        rec.start();
+      } catch {
+        global.VSVoiceLabels.setMicActive(false);
+        out.textContent = 'Could not start speech dictation on this device.';
+      }
+    };
+  }
+
+  global.VSDictionary = { render, lookupOffline };
+})(window);

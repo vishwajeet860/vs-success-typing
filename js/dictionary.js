@@ -42,13 +42,41 @@
 
   let direction = 'en|hi';
 
+  const offlineIndex = new Map();
+  const normalizeWord = value => String(value || '').normalize('NFC').trim()
+    .toLowerCase().replace(/\s+/g, ' ').replace(/^[.,!?।]+|[.,!?।]+$/g, '').trim();
+  function addPair(word, meaning) {
+    const key = normalizeWord(word);
+    if (!key) return;
+    if (!offlineIndex.has(key)) offlineIndex.set(key, new Set());
+    offlineIndex.get(key).add(meaning);
+  }
+  const commonPairs = [
+    ['हाथी','elephant'], ['पानी','water'], ['किताब','book'], ['घर','house'],
+    ['कुत्ता','dog'], ['बिल्ली','cat'], ['पक्षी','bird'], ['पेड़','tree'],
+    ['सूरज','sun'], ['चाँद','moon'], ['आग','fire'], ['हवा','air'],
+    ['मछली','fish'], ['शेर','lion'], ['बाघ','tiger'], ['घोड़ा','horse'],
+    ['गाय','cow'], ['बकरी','goat'], ['बच्चा','child'], ['दोस्त','friend'],
+    ['प्यार','love'], ['खाना','food'], ['दूध','milk'], ['फल','fruit'],
+    ['स्कूल','school'], ['शिक्षक','teacher'], ['छात्र','student'],
+    ['समय','time'], ['दिन','day'], ['रात','night'], ['सुबह','morning'],
+    ['काम','work'], ['मदद','help'], ['सफलता','success'], ['अभ्यास','practice'],
+    ['गति','speed'], ['सटीकता','accuracy'], ['टाइपिंग','typing'],
+    ['भाषा','language'], ['शब्द','word'], ['नाम','name'], ['प्यार','affection'],
+    ['नमस्ते','hello'], ['धन्यवाद','thank you'], ['पृथ्वी','earth'],
+    ['नदी','river'], ['समुद्र','sea'], ['पहाड़','mountain'], ['फूल','flower'],
+    ['लाल','red'], ['नीला','blue'], ['हरा','green'], ['सफेद','white'],
+    ['काला','black'], ['अच्छा','good'], ['बुरा','bad'], ['बड़ा','big'], ['छोटा','small']
+  ];
+  for (const [hi, en] of [...commonPairs, ...(global.VSOfflinePairs || [])]) {
+    addPair(hi, en);
+    addPair(en, hi);
+  }
   function lookupOffline(word) {
-    const clean = (word || '').trim().toLowerCase();
-    if (!clean) return null;
-    if (OFFLINE_DICT[clean]) return OFFLINE_DICT[clean];
-    // Partial prefix match
-    const matchKey = Object.keys(OFFLINE_DICT).find(k => k.toLowerCase().includes(clean));
-    return matchKey ? `${matchKey}: ${OFFLINE_DICT[matchKey]}` : null;
+    const clean = normalizeWord(word);
+    const matches = offlineIndex.get(clean);
+    if (matches?.size) return [...matches].slice(0, 12).join(' · ');
+    return OFFLINE_DICT[clean] || null;
   }
 
   function render(container) {
@@ -86,7 +114,7 @@
         <div class="card-head">
           <div>
             <h2 class="card-title">📖 Translator &amp; Dictionary</h2>
-            <p class="card-subtitle">Instant offline English/Hindi lookup + optional online MyMemory translation</p>
+            <p class="card-subtitle">English या हिंदी शब्द खोजें। ऑफलाइन अर्थ के लिए इंटरनेट नहीं चाहिए जब शब्द-संग्रह डाउनलोड हो जाए।</p>
           </div>
           <div class="chip-row">
             <button type="button" class="chip-btn" id="dictDirEnHi" aria-pressed="${direction === 'en|hi'}">English → Hindi</button>
@@ -108,6 +136,7 @@
         </div>
 
         <div class="feedback-box" id="dictResult">Type a word above or select text on the page and click Offline Lookup.</div>
+        <p class="small muted">शब्द-संग्रह <a href="https://en.wiktionary.org/" target="_blank" rel="noopener">Wiktionary contributors</a> से, <a href="https://kaikki.org/dictionary/Hindi/index.html" target="_blank" rel="noopener">Kaikki</a> द्वारा निकाला गया। <a href="./DICTIONARY-LICENSE.md">लाइसेंस और स्रोत</a></p>
 
         <div style="margin-top:12px;">
           <div class="small muted" style="margin-bottom:6px;">Quick Offline Words:</div>
@@ -140,12 +169,15 @@
       const res = lookupOffline(text);
       if (res) {
         out.className = 'feedback-box ok';
-        out.innerHTML = `<strong>Offline Dictionary:</strong> ${res}`;
+        out.textContent = '📖 ऑफलाइन अर्थ — ' + res;
       } else {
         out.className = 'feedback-box';
         out.textContent = `"${text}" is not in the compact offline word list. You can try Translate Online (MyMemory) if connected to the internet.`;
       }
     };
+    input.addEventListener('keydown', event => {
+      if (event.key === 'Enter') { event.preventDefault(); container.querySelector('#dictOfflineBtn').click(); }
+    });
 
     container.querySelector('#dictOnlineBtn').onclick = async () => {
       const text = input.value.trim();

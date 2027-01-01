@@ -8,7 +8,7 @@
     hard: { minWpm: 32, minAcc: 85 }
   };
 
-  let activeSection = 'mission';
+  let activeSection = 'home';
   let activeGameMode = 'typing'; // 'typing' | 'paheli' | 'story' | 'brain' | 'boss'
 
   // Typing Mission state (strict wall-clock deadline immune to background tab throttling)
@@ -163,6 +163,26 @@
     document.querySelectorAll('.modal-backdrop.is-open').forEach(m => m.classList.remove('is-open'));
   }
 
+  function addPageIntro(section) {
+    const config = {
+      mission: ['PRACTICE & MEASURE', 'Typing Master', 'Build your typing speed with focused sessions, live accuracy and clear progress.'],
+      studio: ['LEARN & GROW', 'Learning Studio', 'Explore lessons, language practice and guided learning tools in one focused space.'],
+      dictionary: ['SPEAK & UNDERSTAND', 'Voice Practice', 'Use your microphone, speech recognition, translation and dictionary tools.'],
+      hub: ['THINK & PLAY', 'Brain Games', 'Challenge your thinking with quizzes, riddles, stories and skill-building games.'],
+      dashboard: ['YOUR PERSONAL SPACE', 'User Dashboard', 'Manage your profile and see your rewards, activity and learning progress.'],
+      learning: ['GUIDED LEARNING', 'Learning Class', 'Practice language and typing fundamentals step by step.'],
+      quest: ['LANGUAGE ADVENTURE', 'Language Quest', 'Learn through themed challenges and interactive activities.'],
+      shop: ['REWARDS', 'Rewards & Plans', 'Review your earned rewards, avatars and available plans.']
+    };
+    const panel = $('panel-' + section);
+    const data = config[section];
+    if (!panel || !data || panel.querySelector('.page-intro')) return;
+    const intro = document.createElement('header');
+    intro.className = 'page-intro';
+    intro.innerHTML = `<div><span class="eyebrow">${data[0]}</span><h1>${data[1]}</h1><p>${data[2]}</p></div><span class="page-mark">VS</span>`;
+    panel.insertBefore(intro, panel.firstChild);
+  }
+
   function navigate(section, subArg) {
     // Stop active background drills cleanly when leaving
     global.VSLearning && global.VSLearning.stopAll();
@@ -189,9 +209,9 @@
     });
 
     const labelMap = {
-      mission: 'Typing Mission', learning: 'Learning Class', hub: 'Practice Hub',
-      quest: 'Language Quest', studio: 'Learning Studio', dictionary: 'Translator and Dictionary',
-      shop: 'Diamond Shop and Plans'
+      home: 'Home', mission: 'Typing Master', learning: 'Learning Class', hub: 'Brain Games',
+      quest: 'Language Quest', studio: 'Learning Studio', dictionary: 'Voice Practice',
+      dashboard: 'User Dashboard', shop: 'Rewards and Plans'
     };
     global.VSVoiceLabels && global.VSVoiceLabels.speakLabel(labelMap[section] || section);
 
@@ -204,7 +224,8 @@
       global.VSDiamonds.renderShop($('shopMount'));
       global.VSPlans.renderPlans($('plansMount'));
     }
-    else if (section === 'mission') refreshDashboard();
+    else if (section === 'mission' || section === 'dashboard') refreshDashboard();
+    addPageIntro(section);
   }
 
   /* ---- MAIN TYPING MISSION ENGINE ---- */
@@ -671,8 +692,8 @@
     });
 
     // Main nav
-    document.querySelectorAll('.nav-tab').forEach(tab => {
-      tab.addEventListener('click', () => navigate(tab.getAttribute('data-nav')));
+    document.querySelectorAll('[data-nav]').forEach(link => {
+      link.addEventListener('click', () => navigate(link.getAttribute('data-nav')));
     });
 
     // Game modes

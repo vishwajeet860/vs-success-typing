@@ -200,25 +200,119 @@
       }
     };
 
-    container.querySelector('#dictMicBtn').onclick = () => {
-      if (!SpeechRec) return;
+    // Dictation: request microphone permission first, then start browser speech recognition.
+    let dictation = null;
+    let dictationStream = null;
+    let dictationGeneration = 0;
+    const dictMicBtn = container.querySelector('#dictMicBtn');
+
+    function stopDictation() {
+      dictationGeneration++;
+      if (dictation) {
+        const old = dictation;
+        dictation = null;
+        old.onresult = old.onerror = old.onend = old.onstart = null;
+        try { old.abort(); } catch (_) {}
+      }
+      if (dictationStream) dictationStream.getTracks().forEach(track => track.stop());
+      dictationStream = null;
+      global.VSVoiceLabels?.setMicActive(false);
+      dictMicBtn.textContent = '🎙️ Dictate';
+      dictMicBtn.disabled = false;
+    }
+
+    dictMicBtn.onclick = async () => {
+      if (dictation) {
+        stopDictation();
+        out.textContent = 'Dictation stopped.';
+        return;
+      }
+      const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!Recognition) {
+        out.className = 'feedback-box err';
+        out.textContent = 'इस ब्राउज़र में Speech Recognition उपलब्ध नहीं है। Android पर Chrome या कंप्यूटर पर Chrome/Edge के HTTPS पेज में खोलें।';
+        return;
+      }
+      if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
+        out.className = 'feedback-box err';
+        out.textContent = 'माइक के लिए वेबसाइट HTTPS पर खोलें। file:// या असुरक्षित लिंक से माइक नहीं चलेगी।';
+        return;
+      }
+      stopDictation();
+      const current = dictationGeneration;
+      dictMicBtn.disabled = true;
+      out.className = 'feedback-box';
+      out.textContent = '🎙️ Microphone permission माँगी जा रही है…';
       try {
-        const rec = new SpeechRec();
+        dictationStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+        if (current !== dictationGeneration || !container.isConnected) {
+          dictationStream?.getTracks().forEach(track => track.stop());
+          dictationStream = null;
+          return;
+        }
+        dictationStream.getTracks().forEach(track => track.stop());
+        dictationStream = null;
+        const rec = new Recognition();
+        dictation = rec;
         rec.lang = direction.startsWith('hi') ? 'hi-IN' : 'en-US';
-        global.VSVoiceLabels.setMicActive(true);
-        out.textContent = '🎙️ Listening for dictation...';
-        rec.onresult = e => {
-          input.value = e.results[0][0].transcript;
-          out.textContent = 'Dictated! Click Offline Lookup or Translate Online.';
+        rec.interimResults = true;
+        rec.continuous = false;
+        rec.onstart = () => {
+          if (current !== dictationGeneration) return;
+          dictMicBtn.textContent = '■ Stop Dictation';
+          dictMicBtn.disabled = false;
+          out.textContent = '🎙️ सुन रहा हूँ… अब बोलें।';
+          global.VSVoiceLabels?.setMicActive(true);
         };
-        rec.onerror = () => { out.textContent = 'Mic error or permission denied.'; global.VSVoiceLabels.setMicActive(false); };
-        rec.onend = () => global.VSVoiceLabels.setMicActive(false);
+        rec.onresult = event => {
+          if (current !== dictationGeneration) return;
+          let spoken = '';
+          for (let i = event.resultIndex; i < event.results.length; i++) spoken += event.results[i][0].transcript;
+          if (spoken.trim()) {
+            input.value = spoken.trim();
+            out.textContent = 'आवाज़ टेक्स्ट में आ गई। अब Offline Lookup या Translate Online दबाएँ।';
+          }
+        };
+        rec.onerror = event => {
+          if (current !== dictationGeneration) return;
+          const errors = {
+            'not-allowed': 'माइक की अनुमति नहीं मिली। Chrome → Site settings → Microphone → Allow करें।',
+            'service-not-allowed': 'ब्राउज़र की Speech service ने अनुमति नहीं दी। Chrome/Edge में HTTPS पर दोबारा खोलें।',
+            'audio-capture': 'माइक नहीं मिली। डिवाइस की Sound/Microphone सेटिंग जाँचें।',
+            'no-speech': 'आवाज़ नहीं मिली। Dictate दबाकर साफ़ और पास से बोलें।',
+            'network': 'Speech service के लिए इंटरनेट चाहिए। इंटरनेट जाँचकर दोबारा कोशिश करें।',
+            'aborted': 'Dictation रोक दी गई।'
+          };
+          out.className = 'feedback-box err';
+          out.textContent = errors[event.error] || `Speech recognition error: ${event.error || 'unknown'}`;
+        };
+        rec.onend = () => {
+          if (current !== dictationGeneration) return;
+          dictation = null;
+          global.VSVoiceLabels?.setMicActive(false);
+          dictMicBtn.textContent = '🎙️ Dictate';
+          dictMicBtn.disabled = false;
+          if (input.value.trim()) out.textContent = 'आवाज़ टेक्स्ट में आ गई। अब Offline Lookup या Translate Online दबाएँ।';
+        };
         rec.start();
-      } catch {
-        global.VSVoiceLabels.setMicActive(false);
-        out.textContent = 'Could not start speech dictation on this device.';
+      } catch (error) {
+        if (current !== dictationGeneration) return;
+        if (dictationStream) dictationStream.getTracks().forEach(track => track.stop());
+        dictationStream = null;
+        dictation = null;
+        global.VSVoiceLabels?.setMicActive(false);
+        dictMicBtn.disabled = false;
+        dictMicBtn.textContent = '🎙️ Dictate';
+        const messages = {
+          NotAllowedError: 'माइक की अनुमति नहीं मिली। Chrome → Site settings → Microphone → Allow करें।',
+          NotFoundError: 'डिवाइस में माइक नहीं मिली।',
+          NotReadableError: 'माइक किसी दूसरे ऐप में इस्तेमाल हो रही है। दूसरा ऐप बंद करके कोशिश करें।'
+        };
+        out.className = 'feedback-box err';
+        out.textContent = messages[error.name] || 'Dictation शुरू नहीं हुई। HTTPS वाले Chrome/Edge में खोलकर फिर कोशिश करें।';
       }
     };
+    window.addEventListener('pagehide', stopDictation, { once: true });
   }
 
   global.VSDictionary = { render, lookupOffline };

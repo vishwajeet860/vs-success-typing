@@ -105,7 +105,7 @@
     }
     start.onclick = async () => {
       if (!consent.checked) {
-        status.textContent = 'पहले ऊपर ऑनलाइन सेवा की सहमति वाला बॉक्स टिक करें, फिर Start Speaking दबाएँ।';
+        status.textContent = 'Start Speaking से पहले ऊपर वाला सहमति बॉक्स ☑ टिक करें। Speech recognition में आवाज़ ऑनलाइन सेवा तक जा सकती है।';
         consent.focus();
         return;
       }
@@ -168,7 +168,8 @@
             'not-allowed': 'माइक की अनुमति नहीं मिली। साइट की Microphone सेटिंग में Allow करें।',
             'audio-capture': 'माइक नहीं मिली। Mic Settings में टेस्ट करें।',
             'no-speech': 'आवाज़ नहीं मिली। दोबारा Start Speaking दबाएँ।',
-            'network': 'Speech service से संपर्क नहीं हुआ। इंटरनेट जाँचें।',
+            'network': 'Speech service से संपर्क नहीं हुआ। इंटरनेट जाँचें और Chrome में दोबारा कोशिश करें।',
+            'language-not-supported': 'चुनी हुई भाषा इस ब्राउज़र की Speech service में उपलब्ध नहीं है। दूसरी भाषा चुनें।',
             'service-not-allowed': 'ब्राउज़र ने speech service की अनुमति नहीं दी।'
           };
           status.textContent = errors[event.error] || 'Speech recognition रुक गई। फिर कोशिश करें।';

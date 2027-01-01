@@ -26,31 +26,67 @@
   </div>
 
   <div class="app-shell">
-    <!-- Header -->
-    <header class="site-header">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">VS</div>
-        <div class="brand-text">
-          <h1>VS SUCCESS</h1>
-          <p class="brand-sub">VISHWAJEET MAHESHWARI</p>
-        </div>
-      </div>
-
+    <!-- Desktop-first VS SUCCESS navigation -->
+    <aside class="desktop-sidebar" aria-label="Main navigation">
+      <div class="sidebar-brand"><div class="brand-mark">VS</div><strong>VS SUCCESS</strong><small>LEARN · PRACTICE · SUCCEED</small></div>
+      <nav class="sidebar-nav" aria-label="Main Sections">
+        <button type="button" class="nav-tab is-active" data-nav="home" aria-current="page">⌂ <span>Home</span></button>
+        <button type="button" class="nav-tab" data-nav="mission">⌨ <span>Typing Test</span></button>
+        <button type="button" class="nav-tab" data-nav="learning">📖 <span>Typing Learning</span></button>
+        <button type="button" class="nav-tab" data-nav="dictionary">📚 <span>Dictionary & Voice</span></button>
+        <button type="button" class="nav-tab" data-nav="hub">🎮 <span>Learning Games</span></button>
+        <button type="button" class="nav-tab" data-nav="quest">🌍 <span>Language Learning</span></button>
+        <button type="button" class="nav-tab" data-nav="studio">🎙 <span>Practice Studio</span></button>
+        <button type="button" class="nav-tab" data-nav="dashboard">👤 <span>My Profile</span></button>
+        <button type="button" class="nav-tab" data-nav="history-jump">📈 <span>My Progress</span></button>
+        <button type="button" class="nav-tab" data-nav="shop">🏆 <span>Rewards & Plans</span></button>
+      </nav>
+      <div class="sidebar-bottom"><span>⚙ Settings & Preferences</span><button type="button" class="btn btn-sm" id="sidebarMicSettings">🎤 Mic Settings</button><small>Local-first learning platform</small></div>
+    </aside>
+    <header class="site-header desktop-topbar">
+      <div class="topbar-search"><span>⌕</span><input id="globalFeatureSearch" type="search" placeholder="Search anything... (Typing, Dictionary, Games)" aria-label="Search website features"><div id="searchSuggestions" class="search-suggestions" hidden></div></div>
       <div class="header-controls">
-        <button type="button" class="btn btn-sm" id="installAppBtn">📲 Install App</button>
-        <button type="button" class="btn btn-sm" id="micSettingsBtn">🎙️ Mic Settings</button>
-        <div class="world-switcher" role="group" aria-label="Animated World Theme">
-          <button type="button" class="world-btn" data-world-btn="space" aria-pressed="true">🌌 Space</button>
-          <button type="button" class="world-btn" data-world-btn="jungle" aria-pressed="false">🌿 Jungle</button>
-          <button type="button" class="world-btn" data-world-btn="neon-city" aria-pressed="false">🌃 Neon City</button>
-          <button type="button" class="world-btn" data-world-btn="ocean" aria-pressed="false">🌊 Ocean</button>
-        </div>
-        <button type="button" class="btn btn-sm btn-toggle" id="soundToggleBtn" aria-pressed="true" title="Toggle short sound effects">🔊 Sound On</button>
-        <button type="button" class="btn btn-sm btn-toggle" id="voiceLabelsBtn" aria-pressed="false" title="Speak names of selected tabs and features">🗣️ Voice Labels Off</button>
+        <button type="button" class="btn btn-sm" id="desktopThemeBtn" aria-label="Toggle theme">☀️ / 🌙</button>
+        <button type="button" class="btn btn-sm" id="desktopNotifyBtn" title="Notifications">🔔</button>
+        <button type="button" class="btn btn-sm" data-nav="dashboard">👤 Guest / Profile</button>
+        <button type="button" class="btn btn-sm" id="installAppBtn">↓ Install App</button>
+        <details class="preferences-menu"><summary class="btn btn-sm">⚙ Preferences</summary><div class="preferences-popover"><button type="button" class="btn btn-sm" id="micSettingsBtn">🎙 Mic Settings</button><div class="world-switcher" role="group" aria-label="Animated World Theme"><button type="button" class="world-btn" data-world-btn="space" aria-pressed="true">🌌 Space</button><button type="button" class="world-btn" data-world-btn="jungle" aria-pressed="false">🌿 Jungle</button><button type="button" class="world-btn" data-world-btn="neon-city" aria-pressed="false">🌃 Neon City</button><button type="button" class="world-btn" data-world-btn="ocean" aria-pressed="false">🌊 Ocean</button></div><button type="button" class="btn btn-sm btn-toggle" id="soundToggleBtn" aria-pressed="true">🔊 Sound On</button><button type="button" class="btn btn-sm btn-toggle" id="voiceLabelsBtn" aria-pressed="false">🗣 Voice Labels Off</button></div></details>
       </div>
     </header>
-    <p class="small muted" style="margin:8px 0 14px;">VS SUCCESS Typing by Vishwajeet Maheshwari — free typing practice, WPM tests, keyboard lessons and language games for students.</p>
+    <nav class="main-nav legacy-nav" aria-label="Legacy navigation"><button type="button" class="nav-tab" data-nav="home">Home</button><button type="button" class="nav-tab" data-nav="mission">Typing</button><button type="button" class="nav-tab" data-nav="studio">Studio</button><button type="button" class="nav-tab" data-nav="dictionary">Dictionary</button><button type="button" class="nav-tab" data-nav="hub">Games</button><button type="button" class="nav-tab" data-nav="dashboard">Dashboard</button></nav>
 
+    <main id="mainContent">
+      <!-- HOME PAGE: clean overview with separate destinations -->
+      <section class="panel is-active" id="panel-home" aria-label="Home">
+        <div class="home-dashboard-layout">
+          <div class="home-main-column">
+            <section class="home-hero reference-hero">
+              <div class="home-hero-copy"><span class="eyebrow">WELCOME TO</span><h2><b>VS SUCCESS</b> <em>Typing</em></h2><h3>Your Complete Learning &amp; Typing Platform</h3><p>Improve your typing, build skills and achieve more!</p><div class="home-hero-actions"><button type="button" class="btn btn-primary" data-nav="mission">🚀 Start Learning →</button><button type="button" class="btn" data-nav="learning">▶ Explore Features</button></div></div>
+              <div class="hero-laptop-art" aria-label="Typing speed laptop illustration"><div class="hero-crown">♛</div><div class="hero-screen"><small>Typing Speed</small><strong>WPM</strong><b>Ready?</b></div><div class="hero-keyboard"></div><div class="hero-learn">Learn<br>Practice<br><strong>Succeed</strong></div></div>
+            </section>
+            <div class="section-heading"><div><span class="eyebrow">YOUR WORKSPACE</span><h2>Explore Features</h2><p>Choose a feature to open its dedicated workspace.</p></div></div>
+            <div class="feature-grid reference-feature-grid">
+              <button type="button" class="feature-card feature-typing" data-nav="mission"><span class="feature-icon">⌨️</span><strong>Typing Test</strong><span>Speed &amp; Accuracy</span><i>Open →</i></button>
+              <button type="button" class="feature-card feature-learning" data-nav="learning"><span class="feature-icon">📖</span><strong>Typing Learning</strong><span>Beginner to Advanced</span><i>Open →</i></button>
+              <button type="button" class="feature-card feature-dictionary" data-nav="dictionary"><span class="feature-icon">📚</span><strong>Dictionary</strong><span>Find Meanings &amp; Voice</span><i>Open →</i></button>
+              <button type="button" class="feature-card feature-games" data-nav="hub"><span class="feature-icon">🎮</span><strong>Learning Games</strong><span>Play &amp; Learn</span><i>Open →</i></button>
+              <button type="button" class="feature-card feature-language" data-nav="quest"><span class="feature-icon">🌐</span><strong>Language Learning</strong><span>Language Quest</span><i>Open →</i></button>
+              <button type="button" class="feature-card feature-voice" data-nav="studio"><span class="feature-icon">🎙️</span><strong>Practice Studio</strong><span>Speak · Listen · Learn</span><i>Open →</i></button>
+              <button type="button" class="feature-card feature-dashboard" data-nav="dashboard"><span class="feature-icon">👤</span><strong>My Profile</strong><span>Track Your Journey</span><i>Open →</i></button>
+              <button type="button" class="feature-card feature-progress" data-nav="history-jump"><span class="feature-icon">📊</span><strong>My Progress</strong><span>View Daily History</span><i>Open →</i></button>
+              <button type="button" class="feature-card feature-about" data-nav="shop"><span class="feature-icon">🏆</span><strong>Rewards &amp; Plans</strong><span>Coins, Diamonds &amp; Rewards</span><i>Open →</i></button>
+            </div>
+            <div class="bottom-feature-strip"><span>🚀 <b>Language Quest</b><small>Global learning</small></span><span>⚡ <b>PWA Support</b><small>Install as App</small></span><span>🛡️ <b>Secure &amp; Private</b><small>Local Storage</small></span><span>📊 <b>Analytics</b><small>Track Performance</small></span><span>🏆 <b>Rewards</b><small>Earn achievements</small></span><span>📶 <b>Offline Ready</b><small>Cached resources</small></span></div>
+          </div>
+          <aside class="home-right-column">
+            <section class="right-info-panel"><h3>📊 Your Progress</h3><div class="progress-intro"><div class="progress-ring-static">—</div><div><strong>Guest / Local Profile</strong><p>Progress is available in your profile dashboard.</p></div></div><button type="button" class="btn btn-primary full-width" data-nav="dashboard">Open Profile →</button><div class="right-stats"><span>⚡<b>—</b><small>WPM</small></span><span>🎯<b>—</b><small>Accuracy</small></span><span>🏆<b>—</b><small>Points</small></span></div><small class="panel-note">Stats are shown in your saved profile; no demo values are used here.</small></section>
+            <section class="right-info-panel"><h3>🎯 Daily Missions</h3><p>Open your typing and learning workspace to view available missions.</p><button type="button" class="btn btn-sm" data-nav="mission">View Typing Missions →</button><div class="reward-preview">🎁 <span><b>Rewards &amp; Badges</b><small>See earned rewards in your dashboard.</small></span></div><button type="button" class="btn btn-sm" data-nav="shop">View Rewards →</button></section>
+          </aside>
+        </div>
+      </section>
+
+      <!-- USER DASHBOARD PAGE -->
+      <section class="panel" id="panel-dashboard" aria-label="User Dashboard">
     <!-- Player Dashboard -->
     <section class="dashboard-strip" aria-label="Player Dashboard">
       <div class="player-summary">
@@ -100,21 +136,19 @@
       </div>
     </div>
 
-    <!-- Compact Main Navigation -->
-    <nav class="main-nav" aria-label="Main Sections" role="tablist">
-      <button type="button" class="nav-tab is-active" role="tab" data-nav="mission" aria-selected="true">⌨️ Typing Mission</button>
-      <button type="button" class="nav-tab" role="tab" data-nav="learning" aria-selected="false">📚 Learning Class</button>
-      <button type="button" class="nav-tab" role="tab" data-nav="hub" aria-selected="false">🎮 Practice Hub</button>
-      <button type="button" class="nav-tab" role="tab" data-nav="quest" aria-selected="false">🌍 Language Quest</button>
-      <button type="button" class="nav-tab" role="tab" data-nav="studio" aria-selected="false">🛠️ Learning Studio</button>
-      <button type="button" class="nav-tab" role="tab" data-nav="dictionary" aria-selected="false">📖 Dictionary</button>
-      <button type="button" class="nav-tab" role="tab" data-nav="shop" aria-selected="false">💎 Shop &amp; Plans</button>
-      <button type="button" class="nav-tab" role="tab" data-nav="history-jump" aria-selected="false">📈 Daily History</button>
-    </nav>
+        <div class="dashboard-welcome card">
+          <div><span class="eyebrow">YOUR OVERVIEW</span><h2>Keep your progress moving.</h2><p class="muted">Your profile, rewards and activity are collected here — away from your practice pages.</p></div>
+          
+        </div>
+        <div class="dashboard-shortcuts">
+          <button class="shortcut-card" type="button" data-nav="mission"><span>⌨</span><strong>Typing practice</strong><small>Continue improving your speed</small></button>
+          <button class="shortcut-card" type="button" data-nav="studio"><span>📚</span><strong>Learning studio</strong><small>Continue your lessons</small></button>
+          <button class="shortcut-card" type="button" data-nav="hub"><span>🧠</span><strong>Brain games</strong><small>Train with challenges</small></button>
+        </div>
+      </section>
 
-    <main id="mainContent">
       <!-- PANEL 1: MAIN TYPING MISSION & GAME MODES -->
-      <section class="panel is-active" id="panel-mission" aria-label="Main Typing Mission">
+      <section class="panel" id="panel-mission" aria-label="Typing Master">
         <div class="mission-layout">
           <div>
             <div class="card">
@@ -430,12 +464,37 @@
   <script src="js/language-quest.js"></script>
   <script src="js/practice-hub.js"></script>
   <script src="js/learning-studio.js"></script>
-  <script src="js/voice-translator.js?v=5"></script>
+  <script src="js/voice-translator.js?v=6"></script>
   <script src="js/offline-pairs.js?v=1"></script>
-  <script src="js/dictionary.js?v=6"></script>
+  <script src="js/dictionary.js?v=7"></script>
   <script src="js/app.js"></script>
   <script src="js/install-app.js"></script>
   <script src="js/mic-settings.js"></script>
+
+  <script>
+  (() => {
+    const search = document.getElementById('globalFeatureSearch');
+    const suggestions = document.getElementById('searchSuggestions');
+    const items = [
+      ['Home','home'],['Typing Test','mission'],['Typing Learning','learning'],['Dictionary','dictionary'],['Learning Games','hub'],['Language Learning','quest'],['Practice Studio','studio'],['My Profile','dashboard'],['My Progress','history-jump'],['Rewards & Plans','shop']
+    ];
+    function runSearch() {
+      const q = (search?.value || '').trim().toLowerCase();
+      if (!q) { suggestions.hidden = true; suggestions.innerHTML = ''; return; }
+      const matches = items.filter(([label]) => label.toLowerCase().includes(q));
+      suggestions.innerHTML = matches.length ? matches.map(([label, key]) => `<button type="button" data-search-nav="${key}">${label}<span>Open →</span></button>`).join('') : '<p>No matching feature found.</p>';
+      suggestions.hidden = false;
+    }
+    search?.addEventListener('input', runSearch);
+    search?.addEventListener('keydown', e => { if (e.key === 'Enter') { const first = suggestions.querySelector('[data-search-nav]'); if (first) first.click(); } if (e.key === 'Escape') suggestions.hidden = true; });
+    suggestions?.addEventListener('click', e => { const b = e.target.closest('[data-search-nav]'); if (!b) return; document.querySelector(`[data-nav="${b.dataset.searchNav}"]`)?.click(); suggestions.hidden = true; search.value = ''; });
+    document.getElementById('desktopThemeBtn')?.addEventListener('click', () => { const body = document.body; const current = body.dataset.world || 'space'; body.dataset.world = current === 'jungle' ? 'space' : 'jungle'; });
+    document.getElementById('desktopNotifyBtn')?.addEventListener('click', () => { alert('Notifications are not connected yet. Your existing missions and rewards are available in their sections.'); });
+    document.getElementById('sidebarMicSettings')?.addEventListener('click', () => document.getElementById('micSettingsBtn')?.click());
+    document.addEventListener('click', e => { if (!e.target.closest('.topbar-search')) suggestions && (suggestions.hidden = true); });
+  })();
+  </script>
+
 </body>
 </html>
 
